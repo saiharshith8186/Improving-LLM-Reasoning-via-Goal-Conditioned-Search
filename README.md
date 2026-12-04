@@ -1,175 +1,100 @@
 # Improving LLM Reasoning via Goal-Conditioned Search
 
-An AI research framework for enhancing Large Language Model (LLM) reasoning through multi-rollout generation, goal-conditioned verification, search-based candidate selection, and iterative refinement.
+A Python-based AI research framework exploring inference-time reasoning optimization through multi-rollout generation, learned verification, Top-K candidate selection, and iterative refinement.
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)
-![LLM](https://img.shields.io/badge/LLM-Reasoning-blue?style=for-the-badge)
 ![LoRA](https://img.shields.io/badge/Fine--Tuning-LoRA-green?style=for-the-badge)
 ![vLLM](https://img.shields.io/badge/Inference-vLLM-purple?style=for-the-badge)
 
-## Overview
+## 🎯 Overview
 
-Large Language Models often struggle with complex multi-step reasoning tasks, particularly mathematical problems where early reasoning errors can propagate throughout the solution.
+Large language models can struggle with multi-step reasoning when early errors propagate through a solution. This framework explores an alternative to single-response generation: generate multiple reasoning trajectories, evaluate their potential for success, and allocate additional generation to promising candidates.
 
-This project explores an inference-time optimization framework that generates multiple reasoning trajectories, evaluates their likelihood of success, and selectively continues the most promising candidates.
+The objective is to investigate reasoning reliability and computational efficiency through inference-time search and goal-conditioned evaluation.
 
-Unlike conventional single-response generation, the framework combines learned verification with search-based reasoning to explore diverse solution strategies while managing computational resources.
+## 🚀 Key Features
 
-The primary objective is to investigate improvements in reasoning reliability, candidate selection, and inference efficiency.
-
-## Key Features
-
-- Multi-rollout generation with configurable sampling parameters
-- Goal-conditioned evaluation of intermediate reasoning trajectories
-- Confidence-based candidate ranking
-- Top-K search and candidate pruning
+- Configurable multi-rollout generation and sampling budgets
+- Qwen-based reasoning verification with LoRA adapters
+- Confidence-based ranking and Top-K selection
 - Best-of-N voting-based verification
-- Iterative reasoning continuation
-- Configurable token and iteration budgets
-- Automatic final answer detection
-- LoRA-based verifier integration
-- Hugging Face model integration
-- Experimental vLLM inference
-- Reinforcement learning experiments using PPO
-- Structured JSON output and reasoning history
+- Iterative continuation and candidate pruning
+- Formatting-based final answer detection
+- Structured JSON results and round-level autosaving in the voting pipeline
+- Experimental fine-tuning, reinforcement learning and vLLM inference
 
-## System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
-    A[Input Question] --> B[LLM Rollout Generation]
-    B --> C[Multiple Reasoning Trajectories]
-    C --> D[Goal-Conditioned Verifier]
-    D --> E[Confidence Scoring or Voting]
-    E --> F[Rank Reasoning Candidates]
-    F --> G{Stopping Condition Met?}
-    G -->|No| H[Select Top-K Candidates]
-    H --> I[Prune Low-Quality Paths]
-    H --> J[Continue Selected Rollouts]
-    J --> D
-    G -->|Yes| K[Select Best Candidate]
-    K --> L[Final Answer and JSON Output]
+    A[Input Question] --> B[Generate Multiple Rollouts]
+    B --> C[Goal-Conditioned Verifier]
+    C --> D[Confidence Scoring or Voting]
+    D --> E[Rank Candidates]
+    E --> F{Stopping Condition Met?}
+    F -->|No| G[Retain Top-K Candidates]
+    G --> H[Continue Selected Rollouts]
+    H --> C
+    F -->|Yes| I[Select Reasoning Candidate]
+    I --> J[Save Results and History as JSON]
 ```
 
-## Reasoning Methodology
+## 🔍 Reasoning Methodology
 
-### 1. Multi-Rollout Generation
+1. **Generate:** Sample independent reasoning trajectories using configurable temperature, top-p and token budgets.
+2. **Verify:** Evaluate each partial trajectory against the input question using a Qwen-based verifier.
+3. **Select:** Rank candidates using confidence scores or repeated Yes/No predictions.
+4. **Refine:** Extend selected candidates and repeat evaluation until a stopping condition is met.
+5. **Store:** Save the selected trajectory, stopping reason and reasoning history in JSON format.
 
-The generator produces multiple independent reasoning trajectories for a given input question.
+## ⚙️ Pipeline Implementations
 
-Configurable sampling parameters encourage diversity across reasoning candidates, allowing the model to explore alternative solution strategies.
+### Confidence-Based Search
 
-The generation process supports:
+Located in `goal_conditioned_pipeline/`.
 
-- Configurable rollout counts
-- Token generation budgets
-- Temperature-based sampling
-- Top-p sampling
-- Continuation of existing reasoning trajectories
-
-### 2. Goal-Conditioned Verification
-
-A Qwen-based verifier evaluates intermediate reasoning trajectories and estimates their likelihood of producing a correct final answer.
-
-The verifier integrates a fine-tuned LoRA adapter and supports binary Yes/No predictions.
-
-These predictions provide signals for ranking and selecting reasoning candidates.
-
-### 3. Candidate Selection
-
-Reasoning candidates are ranked using confidence scores or repeated verifier predictions.
-
-The highest-ranked candidates are retained for further exploration, while lower-ranked trajectories are discarded.
-
-This approach is designed to reduce unnecessary computation by concentrating generation resources on promising reasoning paths.
-
-### 4. Iterative Refinement
-
-Selected reasoning candidates are extended by generating additional tokens.
-
-The generation, verification, and selection process repeats until a final answer is detected or the configured iteration budget is exhausted.
-
-### 5. Result Generation
-
-The framework returns the selected reasoning candidate along with evaluation information, stopping conditions, and reasoning history.
-
-Results are stored in structured JSON files for subsequent analysis.
-
-## Pipeline Implementations
-
-### Confidence-Based Goal-Conditioned Search
-
-Location: `goal_conditioned_pipeline/`
-
-This pipeline evaluates reasoning trajectories using Yes/No token probabilities from the verifier.
-
-Candidate confidence is calculated as:
+The verifier estimates Yes and No token probabilities. Candidates are ranked using:
 
 ```text
 Confidence = P(Yes) - P(No)
 ```
 
-The highest-scoring candidates are retained for iterative continuation.
+The pipeline continues the highest-ranked candidates, checks for boxed-answer formatting and returns the best available candidate when the round budget is exhausted.
 
-Core capabilities:
+### Voting-Based Search
 
-- Probability-based verification
-- Confidence ranking
-- Top-K candidate selection
-- Iterative rollout continuation
-- Boxed-answer detection
-- Structured result storage
+Located in `goal_conditioned_pipeline_bestofN/`.
 
-### Best-of-N Voting-Based Search
+This implementation uses repeated Yes/No predictions, ranking candidates by positive vote count and then reasoning length. A configurable threshold guides candidate selection, with a fallback when no candidate passes. Results are autosaved after each round.
 
-Location: `goal_conditioned_pipeline_bestofN/`
+A detected `####` final-answer marker receives positive votes directly. Answer markers and verifier scores are search heuristics, not independent proof of correctness.
 
-This implementation evaluates reasoning candidates through repeated verifier predictions.
+### vLLM Experiments
 
-Candidates are ranked according to their positive vote counts and selected for subsequent reasoning rounds.
+Located in `vLLM/`. Experimental scripts explore model serving, rollout generation and verifier integration using vLLM.
 
-Core capabilities:
-
-- Repeated Yes/No verification
-- Majority-based voting
-- Configurable voting thresholds
-- Top-K candidate selection
-- Iterative reasoning continuation
-- Round-level result autosaving
-
-### vLLM Inference Experiments
-
-Location: `vLLM/`
-
-Experimental implementations explore efficient model serving, rollout generation, and verifier integration using vLLM.
-
-These components investigate alternative approaches to optimizing inference performance.
-
-## Technology Stack
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
+| Programming | Python |
 | Deep Learning | PyTorch |
 | Model Integration | Hugging Face Transformers |
-| Parameter-Efficient Fine-Tuning | PEFT, LoRA |
+| Fine-Tuning | PEFT, LoRA |
 | Generator Models | Llama, Qwen |
-| Verifier Model | Qwen2.5-0.5B-Instruct |
-| Search Algorithms | Top-K Search, Best-of-N |
-| Inference Optimization | vLLM |
-| Local Inference Experiments | Ollama, llama.cpp |
-| Reinforcement Learning | TRL, PPO |
-| Data Management | JSON, JSONL |
+| Verifier | Qwen2.5-0.5B-Instruct |
+| Search | Top-K, Best-of-N |
+| Inference Experiments | Ollama, vLLM |
+| Reinforcement Learning Experiments | PPO |
+| Data Storage | JSON, JSONL |
 | Experimentation | Jupyter Notebook |
-| Version Control | Git, GitHub |
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```text
 Improving-LLM-Reasoning-via-Goal-Conditioned-Search/
-│
 ├── goal_conditioned_pipeline/
 │   ├── hf_rollout.py
 │   ├── pipeline.py
@@ -179,7 +104,6 @@ Improving-LLM-Reasoning-via-Goal-Conditioned-Search/
 │   ├── requirements.txt
 │   ├── Readme.md
 │   └── ouputs/
-│
 ├── goal_conditioned_pipeline_bestofN/
 │   ├── hf_rollout.py
 │   ├── pipeline.py
@@ -188,7 +112,6 @@ Improving-LLM-Reasoning-via-Goal-Conditioned-Search/
 │   ├── run_pipeline.py
 │   ├── test_hf_load.py
 │   └── requirements.txt
-│
 ├── python_files/
 │   ├── Rollout_generation.py
 │   ├── generate_reasoning.py
@@ -199,12 +122,10 @@ Improving-LLM-Reasoning-via-Goal-Conditioned-Search/
 │   └── rl/
 │       ├── ppo_r1.py
 │       └── rl_proper.py
-│
 ├── vLLM/
 │   ├── vllm_pipeline.py
 │   ├── vllm_rollout.py
 │   └── vllm_scorer.py
-│
 ├── hf_rollout.py
 ├── qwen_scorer.py
 ├── test_pipeline.py
@@ -213,25 +134,20 @@ Improving-LLM-Reasoning-via-Goal-Conditioned-Search/
 └── README.md
 ```
 
-## Getting Started
+## 📦 Getting Started
 
 ### Prerequisites
 
-- Python 3.10 or later
-- Git
-- Access to the required Hugging Face models
-- Compatible fine-tuned LoRA adapter
+- Python 3.10 or later and Git
+- Access to the selected Hugging Face models
+- Compatible fine-tuned Qwen LoRA adapter
 - Sufficient RAM and storage for model weights
-- CUDA-compatible GPU recommended for larger workloads
-
-Hardware requirements vary depending on the selected model and inference configuration.
+- GPU recommended for larger workloads; the voting pipeline currently specifies CPU execution
 
 ### 1. Clone the Repository
 
-Copy the repository URL from GitHub and execute:
-
 ```bash
-git clone <repository-url>
+git clone https://github.com/saiharshith8186/Improving-LLM-Reasoning-via-Goal-Conditioned-Search.git
 cd Improving-LLM-Reasoning-via-Goal-Conditioned-Search
 ```
 
@@ -241,15 +157,13 @@ cd Improving-LLM-Reasoning-via-Goal-Conditioned-Search
 python -m venv .venv
 ```
 
-Activate the environment.
-
-**Windows:**
+Windows PowerShell:
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-**Linux or macOS:**
+Linux or macOS:
 
 ```bash
 source .venv/bin/activate
@@ -257,60 +171,34 @@ source .venv/bin/activate
 
 ### 3. Install Dependencies
 
-Install the primary pipeline dependencies:
+For the confidence-based pipeline:
 
 ```bash
 pip install -r goal_conditioned_pipeline/requirements.txt
 ```
 
-For the voting-based implementation:
+For the voting-based pipeline:
 
 ```bash
 pip install -r goal_conditioned_pipeline_bestofN/requirements.txt
 ```
 
-For additional training and experimentation:
-
-```bash
-pip install -r python_files/requirements.txt
-```
-
-Individual experiments may require additional environment configuration.
+Additional training and experimental dependencies are listed in `python_files/requirements.txt`.
 
 ### 4. Configure Model Weights
 
-The main pipeline examples use the following models.
+The example runners use:
 
-**Generator Model**
+| Role | Model |
+|---|---|
+| Generator | `meta-llama/Llama-3.2-3B-Instruct` |
+| Verifier | `Qwen/Qwen2.5-0.5B-Instruct` |
 
-```text
-meta-llama/Llama-3.2-3B-Instruct
-```
+Place a compatible trained LoRA adapter in `qwen_weights/` inside the pipeline directory being executed. The adapter configuration and weights must be supplied separately; they are not included in the source archive. Gated models may require Hugging Face authentication and acceptance of model terms.
 
-**Verifier Model**
+## ▶️ Usage
 
-```text
-Qwen/Qwen2.5-0.5B-Instruct
-```
-
-The verifier requires a compatible fine-tuned LoRA adapter.
-
-Place the adapter files inside the `qwen_weights` directory of the pipeline being executed.
-
-```text
-goal_conditioned_pipeline/
-└── qwen_weights/
-    ├── adapter_config.json
-    └── adapter_model.safetensors
-```
-
-Fine-tuned adapter weights are not included in this repository and must be provided separately.
-
-Access to gated Hugging Face models may require authentication and acceptance of the applicable model license.
-
-## Running the Project
-
-### Confidence-Based Reasoning Pipeline
+### Confidence-Based Pipeline
 
 From the repository root:
 
@@ -319,9 +207,7 @@ cd goal_conditioned_pipeline
 python run_pipeline.py
 ```
 
-This implementation demonstrates confidence-based verification and iterative reasoning continuation.
-
-### Best-of-N Reasoning Pipeline
+### Voting-Based Pipeline
 
 From the repository root:
 
@@ -330,73 +216,37 @@ cd goal_conditioned_pipeline_bestofN
 python run_pipeline.py
 ```
 
-This implementation demonstrates repeated verifier predictions and voting-based candidate selection.
+Both runners write results to their local `outputs/` directory. Existing experimental outputs are stored in `goal_conditioned_pipeline/ouputs/` (the directory name in the source archive).
 
-### Additional Experiments
+## 🔧 Configuration
 
-The repository includes additional standalone experiments for:
-
-- Hugging Face model loading
-- Rollout generation
-- Reasoning pipeline optimization
-- Value model fine-tuning
-- Reinforcement learning
-- vLLM-based inference
-
-These experimental scripts may require additional dependencies, model weights, or configuration changes.
-
-## Configuration Parameters
-
-The reasoning pipeline can be customized through the configuration defined in `run_pipeline.py` and `pipeline.py`.
+Modify the `Config` settings in `run_pipeline.py` or `pipeline.py`.
 
 | Parameter | Description |
 |---|---|
-| `question` | Input question or reasoning task |
+| `question` | Input reasoning task |
 | `base_model_name` | Generator model identifier |
-| `num_rollouts` | Number of generated reasoning candidates |
-| `rollout_len` | Initial generation token budget |
-| `temperature` | Controls generation randomness |
+| `num_rollouts` | Number of generated candidates per expansion |
+| `rollout_len` | Initial token budget |
+| `temperature` | Sampling randomness |
 | `top_p` | Nucleus sampling parameter |
 | `keep_top_k` | Number of retained candidates |
 | `extra_tokens` | Continuation token budget |
-| `max_rounds` | Maximum refinement rounds |
+| `max_rounds` | Maximum continuation rounds |
 | `qwen_ctrl_base` | Verifier model identifier |
-| `qwen_adapter_dir` | Local LoRA adapter directory |
-| `save_dir` | Output directory |
+| `qwen_adapter_dir` | Local adapter path |
+| `save_dir` | Result directory |
 | `run_name` | Experiment identifier |
 
-### Voting Configuration
+The voting implementation also exposes `num_votes`, `vote_threshold` and `vote_top_p`. Its current temperature schedule contains four entries, so use at most four votes unless modifying the voter implementation.
 
-| Parameter | Description |
-|---|---|
-| `num_votes` | Number of verifier predictions |
-| `vote_threshold` | Positive vote threshold |
-| `vote_temperature` | Voting temperature configuration |
-| `vote_top_p` | Voting sampling configuration |
+## 📖 Example Reasoning Workflow
 
-## Example Reasoning Workflow
+**Input:** Solve for x: 3x² − 12x + 9 = 0.
 
-### Input Question
+Possible reasoning trajectories include factoring, completing the square and using the quadratic formula. The framework evaluates generated candidates and selectively continues promising paths.
 
-```text
-Solve for x:
-
-3x² - 12x + 9 = 0
-```
-
-### Candidate Generation
-
-The framework explores multiple potential reasoning strategies:
-
-- Factoring
-- Quadratic formula
-- Completing the square
-
-Each reasoning trajectory is evaluated independently.
-
-Promising candidates are selected for additional generation when necessary.
-
-### Illustrative Reasoning Output
+Illustrative confidence-based output:
 
 ```json
 {
@@ -406,87 +256,50 @@ Promising candidates are selected for additional generation when necessary.
     "p_yes": 0.85,
     "p_no": 0.15,
     "confidence": 0.70,
-    "text": "Factor the equation into 3(x-1)(x-3) = 0."
+    "text": "Factor into 3(x-1)(x-3) = 0."
   },
-  "reason": "Final answer detected",
+  "reason": "Example stopping condition",
   "history": []
 }
 ```
 
-### Expected Mathematical Answer
+**Expected mathematical answer:** x = 1 or x = 3.
 
-```text
-x = 1 or x = 3
-```
+The example probabilities are illustrative, not measured benchmark results.
 
-The example and confidence values are illustrative and do not represent measured benchmark results.
+## 🧠 Model Training and Experimentation
 
-## Value Model Training
+The `python_files/` directory contains scripts and a notebook for exploring reasoning generation, verifier training, parameter-efficient fine-tuning and PPO-based reinforcement learning. Individual experiments may require additional dependencies and configuration.
 
-The repository includes experimental components for developing and fine-tuning reasoning verification models.
+## 📊 Evaluation
 
-The general training workflow consists of:
+The repository includes experimental JSON outputs. The following metrics provide a basis for comparing reasoning strategies:
 
-1. Preparing mathematical reasoning datasets.
-2. Generating intermediate reasoning trajectories.
-3. Annotating reasoning candidates with success predictions.
-4. Fine-tuning a language model using parameter-efficient techniques.
-5. Evaluating the verifier.
-6. Integrating the trained adapter into the reasoning pipeline.
-
-The training experiments explore Hugging Face Transformers, PEFT, LoRA, and reinforcement learning techniques.
-
-## Research Objectives
-
-- Investigate inference-time reasoning optimization.
-- Explore diverse mathematical reasoning trajectories.
-- Evaluate intermediate reasoning quality.
-- Compare confidence-based and voting-based candidate selection.
-- Investigate selective continuation of promising reasoning paths.
-- Reduce unnecessary token generation through candidate pruning.
-- Explore learned verification and parameter-efficient fine-tuning.
-- Investigate efficient inference using alternative model-serving frameworks.
-
-## Evaluation Metrics
-
-The framework supports experimentation with the following evaluation metrics:
-
-| Metric | Description |
+| Metric | Purpose |
 |---|---|
-| Answer Accuracy | Correctness of generated final answers |
-| Token Consumption | Computational cost of reasoning generation |
-| Inference Latency | Time required to complete reasoning |
-| Verifier Accuracy | Quality of intermediate reasoning assessments |
-| Rollout Success Rate | Proportion of successful reasoning trajectories |
-| Search Efficiency | Effectiveness of candidate selection and pruning |
+| Answer accuracy | Measure final answer correctness |
+| Token consumption | Compare generation cost |
+| Inference latency | Measure execution time |
+| Verifier accuracy | Evaluate intermediate assessments |
+| Search efficiency | Compare candidate selection strategies |
 
-Experimental JSON outputs are included in the repository.
+These are evaluation objectives rather than claims of measured improvements over a baseline.
 
-Comprehensive benchmark comparisons are required to establish improvements over baseline generation methods.
+---
 
-## Current Limitations
+## 🤝 Contributing
 
-- Fine-tuned verifier adapter weights must be provided separately.
-- Some experimental scripts require additional configuration.
-- Final answer detection relies on formatting heuristics.
-- Verifier confidence does not guarantee answer correctness.
-- Model inference requirements depend on available hardware.
-- Comprehensive benchmark results are not included.
+Suggestions and improvements are welcome.
 
-## Future Improvements
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/new-feature`).
+3. Commit your changes (`git commit -m "Add new feature"`).
+4. Push the branch (`git push origin feature/new-feature`).
+5. Open a pull request.
 
-- [ ] Conduct systematic benchmark evaluations
-- [ ] Compare reasoning accuracy across search strategies
-- [ ] Improve final answer verification
-- [ ] Optimize token consumption and inference latency
-- [ ] Expand support for additional language models
-- [ ] Improve GPU memory utilization
-- [ ] Add automated evaluation and testing
-- [ ] Support distributed rollout generation
-- [ ] Develop an interactive reasoning interface
-- [ ] Explore multimodal reasoning
+---
 
-## Research References
+## 📚 Research References
 
 - [Value-Guided Search](https://arxiv.org/abs/2505.17373)
 - [Hugging Face Transformers](https://huggingface.co/docs/transformers)
@@ -495,11 +308,22 @@ Comprehensive benchmark comparisons are required to establish improvements over 
 - [vLLM](https://github.com/vllm-project/vllm)
 - [Hugging Face TRL](https://huggingface.co/docs/trl)
 
-## License
+## 📊 Datasets
 
-The original project documentation references the MIT License.
-Redistribution is subject to applicable licensing and copyright permissions.
+Research resources referenced in the project documentation:
+
+- VGS-AI/OpenR1-VM
+- GSM8K
+- MATH
 
 ---
 
-**Artificial Intelligence · Large Language Models · Natural Language Processing · Inference-Time Optimization · Deep Learning**
+## 📌 Project Repository
+
+[Improving LLM Reasoning via Goal-Conditioned Search](https://github.com/saiharshith8186/Improving-LLM-Reasoning-via-Goal-Conditioned-Search)
+
+---
+
+⭐ **If you find this project useful, consider giving it a star!**
+
+**Artificial Intelligence · Large Language Models · Deep Learning · Natural Language Processing · Inference-Time Optimization**
