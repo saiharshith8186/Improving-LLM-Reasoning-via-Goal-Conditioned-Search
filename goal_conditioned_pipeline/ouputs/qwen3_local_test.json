@@ -1,0 +1,301 @@
+{
+  "question": "Solve for x: 3x^2 - 12x + 9 = 0. Show steps and give the final answer in \\boxed{}.",
+  "best": {
+    "rollout_id": "r1_r0_1_3",
+    "p_yes": 0.9938878023660368,
+    "p_no": 0.006112197633963163,
+    "confidence": 0.9877756047320736,
+    "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n"
+  },
+  "reason": "max rounds reached",
+  "history": [
+    {
+      "round": 0,
+      "rollouts": [
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given",
+          "actual_tokens": 90,
+          "generation_time": 58.9168746471405,
+          "is_complete": false,
+          "rollout_id": "r0_1",
+          "p_yes": 0.965300796794865,
+          "p_no": 0.034699203205135,
+          "confidence": 0.93060159358973
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given",
+          "actual_tokens": 90,
+          "generation_time": 56.130093574523926,
+          "is_complete": false,
+          "rollout_id": "r0_3",
+          "p_yes": 0.965300796794865,
+          "p_no": 0.034699203205135,
+          "confidence": 0.93060159358973
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given quadratic equation is in the standard form \\(ax^2 + bx + c = 0\\). Here, \\(a = 3\\), \\(b = -12\\), and \\(c = 9\\).\n\n2. **Simplify if possible**: We can simplify the equation by dividing every term by the greatest common divisor (GCD) of the coefficients. In this case, the G",
+          "actual_tokens": 100,
+          "generation_time": 56.024473667144775,
+          "is_complete": false,
+          "rollout_id": "r0_2",
+          "p_yes": 0.9314866156350474,
+          "p_no": 0.06851338436495254,
+          "confidence": 0.8629732312700948
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we can follow these steps:\n\n1. **Identify the coefficients**:\n   The given equation is in the form \\(ax^2 + bx + c = 0\\). Here, \\(a = 3\\), \\(b = -12\\), and \\(c = 9\\).\n\n2. **Use the quadratic formula**:\n   The quadratic formula is given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{b^2 -",
+          "actual_tokens": 83,
+          "generation_time": 67.13196563720703,
+          "is_complete": false,
+          "rollout_id": "r0_0",
+          "p_yes": 0.7616781130456374,
+          "p_no": 0.23832188695436257,
+          "confidence": 0.5233562260912747
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "from": [
+        "r0_1",
+        "r0_3"
+      ],
+      "rollouts": [
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n",
+          "is_complete": true,
+          "rollout_id": "r1_r0_1_3",
+          "p_yes": 0.9938878023660368,
+          "p_no": 0.006112197633963163,
+          "confidence": 0.9877756047320736
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is",
+          "is_complete": true,
+          "rollout_id": "r1_r0_1_1",
+          "p_yes": 0.9900062400170505,
+          "p_no": 0.009993759982949466,
+          "confidence": 0.980012480034101
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n   Since \\(\\Delta > 0\\), there are two distinct real",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n   Since \\(\\Delta > 0\\), there are two distinct real",
+          "is_complete": true,
+          "rollout_id": "r1_r0_1_2",
+          "p_yes": 0.988432320312115,
+          "p_no": 0.011567679687884995,
+          "confidence": 0.9768646406242301
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying inside the square root:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n   Since \\(\\Delta > 0\\), there",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying inside the square root:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n   Since \\(\\Delta > 0\\), there",
+          "is_complete": true,
+          "rollout_id": "r1_r0_3_0",
+          "p_yes": 0.9835285972525392,
+          "p_no": 0.016471402747460888,
+          "confidence": 0.9670571945050783
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9 = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation can be found using the quadratic formula:\n   \\[\n  ",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9 = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation can be found using the quadratic formula:\n   \\[\n  ",
+          "is_complete": true,
+          "rollout_id": "r1_r0_1_0",
+          "p_yes": 0.9726092722545872,
+          "p_no": 0.027390727745412832,
+          "confidence": 0.9452185445091743
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "is_complete": true,
+          "rollout_id": "r1_r0_3_1",
+          "p_yes": 0.9671124028111923,
+          "p_no": 0.03288759718880771,
+          "confidence": 0.9342248056223845
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "is_complete": true,
+          "rollout_id": "r1_r0_3_2",
+          "p_yes": 0.9671124028111923,
+          "p_no": 0.03288759718880771,
+          "confidence": 0.9342248056223845
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "delta": " by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplify the expression:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic",
+          "is_complete": true,
+          "rollout_id": "r1_r0_3_3",
+          "p_yes": 0.9671124028111923,
+          "p_no": 0.03288759718880771,
+          "confidence": 0.9342248056223845
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "from": [
+        "r1_r0_1_3",
+        "r1_r0_1_1"
+      ],
+      "rollouts": [
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac",
+          "delta": "   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_3_2",
+          "p_yes": 0.9610335208946877,
+          "p_no": 0.0389664791053123,
+          "confidence": 0.9220670417893755
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\",
+          "delta": ":\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_1_2",
+          "p_yes": 0.9600899928132588,
+          "p_no": 0.039910007186741224,
+          "confidence": 0.9201799856265176
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore,\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\",
+          "delta": "   \\]\n   Therefore,\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_3_3",
+          "p_yes": 0.941031483321196,
+          "p_no": 0.05896851667880403,
+          "confidence": 0.882062966642392
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(b = -12\\), \\(\\Delta = 36\\), and \\(a = 3\\):\n   \\[\n   x = \\frac{-(-12)",
+          "delta": "   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(b = -12\\), \\(\\Delta = 36\\), and \\(a = 3\\):\n   \\[\n   x = \\frac{-(-12)",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_3_0",
+          "p_yes": 0.9397276245236555,
+          "p_no": 0.06027237547634441,
+          "confidence": 0.8794552490473111
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying inside the square root and the denominator:\n   \\[\n   x = \\frac{12 \\pm ",
+          "delta": ":\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying inside the square root and the denominator:\n   \\[\n   x = \\frac{12 \\pm ",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_1_0",
+          "p_yes": 0.9392122673577123,
+          "p_no": 0.06078773264228769,
+          "confidence": 0.8784245347154247
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible",
+          "delta": ":\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_1_3",
+          "p_yes": 0.871084660596152,
+          "p_no": 0.12891533940384803,
+          "confidence": 0.7421693211923039
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the",
+          "delta": ":\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_1_1",
+          "p_yes": 0.8194723977253083,
+          "p_no": 0.18052760227469167,
+          "confidence": 0.6389447954506167
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{3",
+          "delta": "   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(\\Delta\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{3",
+          "is_complete": true,
+          "rollout_id": "r2_r1_r0_1_3_1",
+          "p_yes": 0.808594776600861,
+          "p_no": 0.19140522339913896,
+          "confidence": 0.617189553201722
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "from": [
+        "r2_r1_r0_1_3_2",
+        "r2_r1_r0_1_1_2"
+      ],
+      "rollouts": [
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root:\n   \\[\n   \\sqrt{36} = 6\n   \\]\n   So:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x = \\frac{12 + 6}{6}",
+          "delta": "{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root:\n   \\[\n   \\sqrt{36} = 6\n   \\]\n   So:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x = \\frac{12 + 6}{6}",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_3_2_3",
+          "p_yes": 0.9915045247460968,
+          "p_no": 0.008495475253903111,
+          "confidence": 0.9830090494921937
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   \\[\n   x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n   \\]\n   \\[\n   x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n   \\]\n\nTherefore, the solutions to the equation \\(3x^2 - 12x + 9 = 0\\)",
+          "delta": "]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   \\[\n   x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n   \\]\n   \\[\n   x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n   \\]\n\nTherefore, the solutions to the equation \\(3x^2 - 12x + 9 = 0\\)",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_1_2_3",
+          "p_yes": 0.9713261720827441,
+          "p_no": 0.028673827917255926,
+          "confidence": 0.9426523441654882
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root and the fraction:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the plus sign:\n     \\[\n     x = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\",
+          "delta": "{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root and the fraction:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the plus sign:\n     \\[\n     x = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_3_2_2",
+          "p_yes": 0.9582745187494766,
+          "p_no": 0.041725481250523444,
+          "confidence": 0.9165490374989531
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root and the denominator:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two solutions**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the",
+          "delta": "{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify inside the square root and the denominator:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two solutions**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_3_2_0",
+          "p_yes": 0.9407697002695252,
+          "p_no": 0.05923029973047483,
+          "confidence": 0.8815394005390504
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Calculate each term:\n   \\[\n   (-12)^2 = 144\n   \\]\n   \\[\n   4 \\cdot 3 \\cdot 9 = 108\n   \\]\n   Therefore:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The roots of the quadratic equation are given by:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substitute \\(a = 3\\), \\(b = -12\\), and \\(\\Delta = 36\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify the expression:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the",
+          "delta": "{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplify the expression:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_3_2_1",
+          "p_yes": 0.9343579315224219,
+          "p_no": 0.06564206847757818,
+          "confidence": 0.8687158630448437
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\nTherefore, the solutions to the quadratic equation \\(3x^",
+          "delta": "]\n\n4. **Calculate the two possible values for \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\nTherefore, the solutions to the quadratic equation \\(3x^",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_1_2_0",
+          "p_yes": 0.9202462367951606,
+          "p_no": 0.07975376320483943,
+          "confidence": 0.8404924735903212
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the positive root:\n     \\[\n     x = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\n5. **Final answer**: The solutions to the equation \\(3x",
+          "delta": "]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the positive root:\n     \\[\n     x = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\n5. **Final answer**: The solutions to the equation \\(3x",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_1_2_1",
+          "p_yes": 0.9182748793016781,
+          "p_no": 0.08172512069832188,
+          "confidence": 0.8365497586033561
+        },
+        {
+          "text": " To solve the quadratic equation \\(3x^2 - 12x + 9 = 0\\), we will follow these steps:\n\n1. **Identify the coefficients**: The given equation is in the standard form \\(ax^2 + bx + c = 0\\), where:\n   \\[\n   a = 3, \\quad b = -12, \\quad c = 9\n   \\]\n\n2. **Calculate the discriminant**: The discriminant \\(\\Delta\\) of a quadratic equation \\(ax^2 + bx + c = 0\\) is given by:\n   \\[\n   \\Delta = b^2 - 4ac\n   \\]\n   Substituting the values of \\(a\\), \\(b\\), and \\(c\\):\n   \\[\n   \\Delta = (-12)^2 - 4 \\cdot 3 \\cdot 9\n   \\]\n   Simplifying:\n   \\[\n   \\Delta = 144 - 108 = 36\n   \\]\n\n3. **Find the roots using the quadratic formula**: The quadratic formula is:\n   \\[\n   x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}\n   \\]\n   Substituting \\(\\Delta = 36\\), \\(a = 3\\), and \\(b = -12\\):\n   \\[\n   x = \\frac{-(-12) \\pm \\sqrt{36}}{2 \\cdot 3}\n   \\]\n   Simplifying further:\n   \\[\n   x = \\frac{12 \\pm 6}{6}\n   \\]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\nTherefore, the solutions to the equation \\(3x",
+          "delta": "]\n\n4. **Solve for the two possible values of \\(x\\)**:\n   - For the positive root:\n     \\[\n     x_1 = \\frac{12 + 6}{6} = \\frac{18}{6} = 3\n     \\]\n   - For the negative root:\n     \\[\n     x_2 = \\frac{12 - 6}{6} = \\frac{6}{6} = 1\n     \\]\n\nTherefore, the solutions to the equation \\(3x",
+          "is_complete": true,
+          "rollout_id": "r3_r2_r1_r0_1_1_2_2",
+          "p_yes": 0.8662323606035417,
+          "p_no": 0.13376763939645836,
+          "confidence": 0.7324647212070834
+        }
+      ]
+    }
+  ]
+}

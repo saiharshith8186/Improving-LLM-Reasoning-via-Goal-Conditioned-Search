@@ -1,0 +1,30 @@
+# Core Dependencies
+requests>=2.31.0
+ujson>=5.8.0
+tyro>=0.5.0
+tqdm>=4.66.0
+
+# Machine Learning & NLP
+torch>=2.0.0
+transformers>=4.36.0
+datasets>=2.14.0
+tokenizers>=0.15.0
+accelerate>=0.25.0
+
+# For Fine-tuning with LoRA (Optional but recommended)
+peft>=0.7.0
+bitsandbytes>=0.41.0
+
+# LLM APIs (Choose based on your needs)
+openai>=1.0.0
+anthropic>=0.7.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+
+# Model Inference (Local)
+llama-cpp-python>=0.2.0
+
+# Utilities
+python-dotenv>=1.0.0

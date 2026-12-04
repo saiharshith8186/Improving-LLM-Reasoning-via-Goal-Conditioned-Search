@@ -1,0 +1,35 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Model weights
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.bin
+checkpoints/
+qwen_weights/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

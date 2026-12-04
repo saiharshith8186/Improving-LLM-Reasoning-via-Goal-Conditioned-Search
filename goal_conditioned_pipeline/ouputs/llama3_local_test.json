@@ -1,0 +1,28 @@
+{
+  "question": "Solve for x: 3x^2 - 12x + 9 = 0. Put the final answer in \\boxed{}.",
+  "best": {
+    "rollout_id": "r0_0",
+    "p_yes": 0.999293754055318,
+    "p_no": 0.0007062459446820196,
+    "confidence": 0.9985875081106359,
+    "text": " $\\boxed{3}$\n\nExplanation: To solve for x, start by factoring out the greatest common factor of the terms on the left side of the equation. In this case, the greatest common"
+  },
+  "reason": "final answer found in round 0",
+  "history": [
+    {
+      "round": 0,
+      "rollouts": [
+        {
+          "text": " $\\boxed{3}$\n\nExplanation: To solve for x, start by factoring out the greatest common factor of the terms on the left side of the equation. In this case, the greatest common",
+          "actual_tokens": 43,
+          "generation_time": 269.2626795768738,
+          "is_complete": true,
+          "rollout_id": "r0_0",
+          "p_yes": 0.999293754055318,
+          "p_no": 0.0007062459446820196,
+          "confidence": 0.9985875081106359
+        }
+      ]
+    }
+  ]
+}
